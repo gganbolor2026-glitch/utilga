@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Сэвлэг үргээх ёслол</title>
+
+<style>
+body{
+  margin:0;
+  background:#000;
+  font-family:Georgia, serif;
+  color:#f5e6c8;
+  overflow:hidden;
+}
+
+/* TAP SCREEN */
+#startScreen{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:black;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:10;
+  cursor:pointer;
+}
+
+#startScreen h2{
+  color:gold;
+  animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+  0%{opacity:0.5;}
+  50%{opacity:1;}
+  100%{opacity:0.5;}
+}
+
+/* MAIN */
+.container{
+  display:none;
+  text-align:center;
+  padding:20px;
+}
+
+/* SLIDER */
+.slider{
+  width:100%;
+  max-width:350px;
+  margin:auto;
+  overflow:hidden;
+  border-radius:20px;
+  border:3px solid gold;
+}
+
+.slider img{
+  width:100%;
+  animation:slide 12s infinite;
+}
+
+@keyframes slide{
+  0%{transform:translateX(0);}
+  33%{transform:translateX(-100%);}
+  66%{transform:translateX(-200%);}
+  100%{transform:translateX(0);}
+}
+
+/* TEXT ANIMATION */
+.fade{
+  opacity:0;
+  transform:translateY(20px);
+  animation:fadeUp 1s forwards;
+}
+
+@keyframes fadeUp{
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+.info{
+  margin-top:20px;
+  line-height:1.8;
+}
+
+a{
+  color:#ffd86b;
+}
+</style>
+</head>
+
+<body>
+
+<!-- TAP -->
+<div id="startScreen" onclick="start()">
+  <h2>✨ Tap to open ✨</h2>
+</div>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- MAIN -->
+<div class="container" id="main">
+
+<h1 class="fade" style="animation-delay:0.5s">🌿 СЭВЛЭГ ҮРГЭЭХ ЁСЛОЛ 🌿</h1>
+
+<!-- SLIDE IMAGES -->
+<div class="slider fade" style="animation-delay:1s">
+  <img src="child.jpg">
+</div>
+
+<!-- BLESSING -->
+<div class="fade" style="animation-delay:2s; line-height:1.7; margin-top:20px;">
+Мөнх тэнгэрийн соёмбот хүү<br>
+Мөрөн төгөлдөр заяагаар мэндэлж,<br>
+Мөхөсгүй хийморь, хурц ухаан<br>
+Мөнхөд гийх хувь нь өнөөдрөөс дэлгэрэг.<br><br>
+
+Сэвлэг нь шувтарч ариусахуйд<br>
+Сэргэлэн билгийн нь зам өөдөө дэлгэгдэж,<br>
+Сэрж өндийх хүсэл мөрөөдөл<br>
+Сэрвээ мэт жигүүртэй тэлэг хүү минь.<br><br>
+
+Өнөөдрийн ариун ёслолоор<br>
+Өөдтэй өөдрөг замын үүд нээгдэж,<br>
+Өлмий бүрийн чинь мөр цагаан<br>
+Өлзий дэмтэйгээр бат сууж яваг ээ миний хүү.
+</div>
+
+<!-- INFO -->
+<div class="info fade" style="animation-delay:4s">
+✨ Таныг хүү <b>Ганболор Мөнхсүлд</b>-ийн<br>
+сэвлэг үргээх ёслолд урьж байна.<br><br>
+
+📅 2026.06.15<br>
+⏰ 11:00<br><br>
+
+📍 СХД 10-р хороо, 16-1А тоот<br>
+(Баянхошуу шинэ эцэс)<br><br>
+
+🗺️ <a href="https://maps.app.goo.gl/N2iu41WQ7RsMU3yM9" target="_blank">
+Google Map харах
+</a><br><br>
+
+📞 89111629 / 80821629 / 89154577
+</div>
+
+<!-- QR -->
+<div class="fade" style="animation-delay:5s; margin-top:20px;">
+💳 Бэлгийн данс QR (зураг оруулна)
+<br><br>
+<img src="qr.png" width="150">
+</div>
+
+<!-- FOOTER -->
+<div class="fade" style="animation-delay:6s; margin-top:30px;">
+👨‍👩‍👦 Гэр бүлээс урьж байна
+</div>
+
+</div>
+
+<script>
+function start(){
+  document.getElementById("startScreen").style.display="none";
+  document.getElementById("main").style.display="block";
+  document.getElementById("music").play();
+}
+</script>
+
+</body>
+</html>
